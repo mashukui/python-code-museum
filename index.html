@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101a32" />
+    <meta name="description" content="Python 代码怪奇博物馆，一款在浏览器里运行 Python 的单页解谜小游戏。" />
+    <title>Python 代码怪奇博物馆</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Python 代码怪奇博物馆首页">
+          <span class="brand-mark" aria-hidden="true">Py</span>
+          <span>代码怪奇博物馆</span>
+        </a>
+        <div class="topbar-meta">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>浏览器实验室</span>
+          <span class="topbar-divider"></span>
+          <span id="score-label">已解锁 0 / 12</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span>EXHIBIT 00</span> PYTHON / TDD / CURIOSITY</p>
+            <h1 id="page-title">别背语法，<em>把它修好。</em></h1>
+            <p class="hero-lede">走进一间会运行代码的博物馆。每件标本都藏着一个 Python 小秘密，改动它，让测试灯重新亮起来。</p>
+            <div class="hero-actions">
+              <button class="button button-primary" id="start-button" type="button">进入第一间展厅 <span aria-hidden="true">↗</span></button>
+              <button class="button button-quiet" id="reset-button" type="button">重置进度</button>
+            </div>
+            <div class="hero-note"><span class="note-star" aria-hidden="true">✦</span> Python 在浏览器里真实运行，第一次点击运行时加载实验引擎。</div>
+          </div>
+          <div class="hero-art" aria-label="代码标本装置图" role="img">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="specimen-core">
+              <span class="core-caption">SPECIMEN</span>
+              <strong>None</strong>
+              <span class="core-caption">IS AN OBJECT</span>
+            </div>
+            <span class="art-tag tag-a">01 / 38</span>
+            <span class="art-tag tag-b">LIVE</span>
+            <span class="art-arrow" aria-hidden="true">↗</span>
+          </div>
+        </section>
+
+        <section class="museum-floor" id="museum-floor" aria-label="博物馆游戏区域">
+          <aside class="collection-panel">
+            <div class="collection-heading">
+              <div>
+                <p class="section-kicker">THE COLLECTION</p>
+                <h2>展品目录</h2>
+              </div>
+              <span class="collection-count" id="collection-count">12</span>
+            </div>
+            <div class="progress-track" aria-label="关卡进度"><span id="progress-bar"></span></div>
+            <p class="progress-copy" id="progress-copy">从一件空白标本开始。</p>
+            <nav class="level-list" id="level-list" aria-label="选择展品"></nav>
+            <div class="collection-footer">
+              <span class="legend-dot legend-dot-open"></span> 可观察
+              <span class="legend-dot legend-dot-locked"></span> 待解锁
+            </div>
+          </aside>
+
+          <section class="workbench" aria-live="polite">
+            <div class="workbench-head">
+              <div>
+                <div class="workbench-title-line"><span class="specimen-label" id="level-number">SPECIMEN 01</span><span class="difficulty" id="level-difficulty">入门</span></div>
+                <h2 id="level-title">None 的秘密</h2>
+                <p id="level-subtitle">空值也有自己的身份。</p>
+              </div>
+              <div class="workbench-actions">
+                <button class="icon-button" id="hint-button" type="button" title="显示提示" aria-label="显示提示">?</button>
+                <a class="source-link" id="source-link" href="https://github.com/gregmalcolm/python_koans/blob/master/koans/about_none.py" target="_blank" rel="noreferrer">看原始标本 ↗</a>
+              </div>
+            </div>
+
+            <div class="task-strip">
+              <span class="task-pin" aria-hidden="true"></span>
+              <p id="level-prompt">把右侧的空白补成一个 Python 值，让测试通过。</p>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-panel-top">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span id="file-label">about_none.py</span>
+                <span class="code-language">PYTHON 3</span>
+              </div>
+              <div class="editor-wrap">
+                <div class="line-numbers" id="line-numbers" aria-hidden="true">1</div>
+                <textarea id="code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Python 代码编辑器"></textarea>
+              </div>
+              <div class="code-panel-bottom">
+                <span id="editor-status">可以动手了</span>
+                <span id="char-count">0 chars</span>
+              </div>
+            </div>
+
+            <div class="run-row">
+              <button class="button button-run" id="run-button" type="button"><span class="run-icon" aria-hidden="true">▶</span> 运行实验</button>
+              <div class="engine-status" id="engine-status"><span class="status-light"></span><span>引擎待命</span></div>
+              <span class="shortcut-hint">⌘ / Ctrl + Enter</span>
+            </div>
+
+            <div class="result-panel" id="result-panel" data-state="idle">
+              <div class="result-icon" id="result-icon">◎</div>
+              <div class="result-body">
+                <strong id="result-title">实验结果会出现在这里</strong>
+                <p id="result-message">先观察代码，再按下运行。每次失败也会留下线索。</p>
+                <pre id="result-output" hidden></pre>
+              </div>
+              <span class="result-score" id="result-score"></span>
+            </div>
+
+            <div class="insight-panel" id="insight-panel" hidden>
+              <div class="insight-stamp">PASSED</div>
+              <div>
+                <p class="section-kicker">馆长笔记</p>
+                <h3 id="insight-title">标本已复原</h3>
+                <p id="insight-copy"></p>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>素材改编自 <a href="https://github.com/gregmalcolm/python_koans" target="_blank" rel="noreferrer">Python Koans</a>，MIT License。</span>
+        <span>静态站点 · GitHub Pages</span>
+      </footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
