@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#101a32" />
     <meta name="description" content="Python 代码怪奇博物馆，一款在浏览器里运行 Python 的单页解谜小游戏。" />
     <title>Python 代码怪奇博物馆</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=2" />
   </head>
   <body>
     <div class="page-shell">
@@ -19,7 +19,7 @@
           <span class="live-dot" aria-hidden="true"></span>
           <span>浏览器实验室</span>
           <span class="topbar-divider"></span>
-          <span id="score-label">已解锁 0 / 12</span>
+          <span id="score-label">已解锁 0 / 39</span>
         </div>
       </header>
 
@@ -28,7 +28,7 @@
           <div class="hero-copy">
             <p class="eyebrow"><span>EXHIBIT 00</span> PYTHON / TDD / CURIOSITY</p>
             <h1 id="page-title">来玩一场 <em>Python 代码解谜</em></h1>
-            <p class="hero-lede">走进一间会运行代码的博物馆。每件标本都藏着一个 Python 小秘密，改动它，让测试灯重新亮起来。</p>
+            <p class="hero-lede">7 个展厅，39 件待修复的代码标本。从列表和字典开始，一路修到装饰器、正则表达式和馆藏管理台。</p>
             <div class="hero-actions">
               <button class="button button-primary" id="start-button" type="button">进入第一间展厅 <span aria-hidden="true">↗</span></button>
               <button class="button button-quiet" id="reset-button" type="button">重置进度</button>
@@ -43,7 +43,7 @@
               <strong>None</strong>
               <span class="core-caption">IS AN OBJECT</span>
             </div>
-            <span class="art-tag tag-a">01 / 38</span>
+            <span class="art-tag tag-a" id="art-count">01 / 39</span>
             <span class="art-tag tag-b">LIVE</span>
             <span class="art-arrow" aria-hidden="true">↗</span>
           </div>
@@ -56,7 +56,7 @@
                 <p class="section-kicker">THE COLLECTION</p>
                 <h2>展品目录</h2>
               </div>
-              <span class="collection-count" id="collection-count">12</span>
+              <span class="collection-count" id="collection-count">39</span>
             </div>
             <div class="progress-track" aria-label="关卡进度"><span id="progress-bar"></span></div>
             <p class="progress-copy" id="progress-copy">从一件空白标本开始。</p>
@@ -67,16 +67,16 @@
             </div>
           </aside>
 
-          <section class="workbench" aria-live="polite">
+          <section class="workbench" aria-labelledby="level-title">
             <div class="workbench-head">
               <div>
-                <div class="workbench-title-line"><span class="specimen-label" id="level-number">SPECIMEN 01</span><span class="difficulty" id="level-difficulty">入门</span></div>
-                <h2 id="level-title">None 的秘密</h2>
+                <div class="workbench-title-line"><span class="chapter-label" id="chapter-label">第 1 展厅 · 入门与容器</span><span class="specimen-label" id="level-number">SPECIMEN 01</span><span class="difficulty" id="level-difficulty">入门</span></div>
+                <h2 id="level-title" tabindex="-1">None 的秘密</h2>
                 <p id="level-subtitle">空值也有自己的身份。</p>
               </div>
               <div class="workbench-actions">
-                <button class="icon-button" id="hint-button" type="button" title="显示提示" aria-label="显示提示">?</button>
-                <a class="source-link" id="source-link" href="https://github.com/gregmalcolm/python_koans/blob/master/koans/about_none.py" target="_blank" rel="noreferrer">看原始标本 ↗</a>
+                <button class="icon-button" id="hint-button" type="button" title="查看提示" aria-label="查看提示" aria-expanded="false" aria-controls="hint-copy">?</button>
+                <a class="source-link" id="source-link" href="https://github.com/gregmalcolm/python_koans/blob/master/koans/about_none.py" target="_blank" rel="noreferrer">关卡来源 ↗</a>
               </div>
             </div>
 
@@ -84,6 +84,7 @@
               <span class="task-pin" aria-hidden="true"></span>
               <p id="level-prompt">把右侧的空白补成一个 Python 值，让测试通过。</p>
             </div>
+            <p class="hint-copy" id="hint-copy" hidden></p>
 
             <div class="code-panel">
               <div class="code-panel-top">
@@ -103,11 +104,11 @@
 
             <div class="run-row">
               <button class="button button-run" id="run-button" type="button"><span class="run-icon" aria-hidden="true">▶</span> 运行实验</button>
-              <div class="engine-status" id="engine-status"><span class="status-light"></span><span>引擎待命</span></div>
+              <div class="engine-status" id="engine-status" role="status"><span class="status-light"></span><span>引擎待命</span></div>
               <span class="shortcut-hint">⌘ / Ctrl + Enter</span>
             </div>
 
-            <div class="result-panel" id="result-panel" data-state="idle">
+            <div class="result-panel" id="result-panel" data-state="idle" role="status">
               <div class="result-icon" id="result-icon">◎</div>
               <div class="result-body">
                 <strong id="result-title">实验结果会出现在这里</strong>
@@ -123,6 +124,7 @@
                 <p class="section-kicker">馆长笔记</p>
                 <h3 id="insight-title">标本已复原</h3>
                 <p id="insight-copy"></p>
+                <button class="button button-primary button-next" id="next-button" type="button" hidden>下一件标本 <span aria-hidden="true">↗</span></button>
               </div>
             </div>
           </section>
@@ -135,6 +137,6 @@
       </footer>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="app.js" type="module"></script>
+    <script src="app.js?v=2" type="module"></script>
   </body>
 </html>

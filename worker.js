@@ -15,28 +15,43 @@ async function getRuntime() {
   return loading;
 }
 
-async function runWithLimit(code, test, requestId) {
+async function runExperiment(code, test, requestId) {
   const runtime = await getRuntime();
   const output = [];
-  runtime.setStdout({ batched: (message) => output.push(message) });
-  const source = `${code}\n\n# Museum test suite\n${test}\nprint("__MUSEUM_PASS__")`;
-  const timeout = new Promise((_, reject) => {
-    setTimeout(() => reject(new Error("TIMEOUT")), 2000);
-  });
+  let remaining = 6000;
+  const capture = (message) => {
+    if (remaining <= 0) return;
+    output.push(message.slice(0, remaining));
+    remaining -= message.length + 1;
+    if (remaining <= 0) output.push("…");
+  };
+  runtime.setStdout({ batched: capture });
+  runtime.setStderr({ batched: capture });
+  const globals = runtime.toPy(new Map());
+  let testing = false;
 
   try {
-    await Promise.race([runtime.runPythonAsync(source), timeout]);
+    await runtime.runPythonAsync(`${code}\npass`, { globals, filename: "specimen.py" });
+    testing = true;
+    await runtime.runPythonAsync(`${test}\npass`, { globals, filename: "museum_tests.py" });
     self.postMessage({ type: "result", requestId, passed: true, output: output.join("\n") });
   } catch (error) {
-    const isTimeout = error?.message === "TIMEOUT";
+    const trace = String(error?.message || error).trimEnd();
+    const reportStart = trace.search(/  File "(?:specimen|museum_tests)\.py"/);
+    const kind = error?.type || trace.split("\n").at(-1).split(":")[0];
+    const assertion = testing && kind === "AssertionError";
+    const testLine = assertion ? Number(/File "museum_tests\.py", line (\d+)/.exec(trace)?.[1]) : 0;
+    const failedCheck = testLine ? test.split("\n")[testLine - 1]?.trim() : "";
     self.postMessage({
       type: "result",
       requestId,
       passed: false,
-      timedOut: isTimeout,
       output: output.join("\n"),
-      error: isTimeout ? "运行超过 2 秒。可能有一个循环还没有停下来。" : String(error?.message || error)
+      errorKind: assertion ? "assertion" : ["SyntaxError", "IndentationError", "TabError"].includes(kind) ? "syntax" : "runtime",
+      error: (failedCheck ? failedCheck + "\n" : "") + trace.slice(Math.max(0, reportStart)).slice(-6000),
     });
+  } finally {
+    globals.destroy();
   }
 }
 
@@ -53,7 +68,7 @@ self.addEventListener("message", async (event) => {
   }
   if (message.type === "run") {
     try {
-      await runWithLimit(message.code || "", message.test || "", message.requestId);
+      await runExperiment(message.code || "", message.test || "", message.requestId);
     } catch (error) {
       self.postMessage({ type: "engine-error", requestId: message.requestId, error: String(error?.message || error) });
     }
