@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#101a32" />
     <meta name="description" content="Python 代码怪奇博物馆，一款在浏览器里运行 Python 的单页解谜小游戏。" />
     <title>Python 代码怪奇博物馆</title>
-    <link rel="stylesheet" href="styles.css?v=2" />
+    <link rel="stylesheet" href="styles.css?v=3" />
   </head>
   <body>
     <div class="page-shell">
@@ -15,6 +15,20 @@
           <span class="brand-mark" aria-hidden="true">Py</span>
           <span>代码怪奇博物馆</span>
         </a>
+        <nav class="site-links" aria-label="相关链接">
+          <a href="https://github.com/mashukui/python-code-museum" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="learning-link" href="https://mgcoding.com/" target="_blank" rel="noreferrer" aria-label="马哥 Python 小屋">
+            <span class="desktop-link-label">马哥 Python 小屋</span>
+            <span class="mobile-link-label" aria-hidden="true">小屋</span>
+          </a>
+          <div class="wechat-menu" id="wechat-menu">
+            <button class="site-link-button" id="wechat-toggle" type="button" aria-expanded="false" aria-controls="wechat-card">公众号</button>
+            <div class="wechat-card" id="wechat-card" role="region" aria-label="马哥 Python 小屋公众号二维码">
+              <strong>关注公众号，第一时间获取马哥干货</strong>
+              <img src="./assets/wechat-qr.png" alt="马哥 Python 小屋微信公众号二维码，微信搜索老男孩的平凡之路" width="1146" height="392" />
+            </div>
+          </div>
+        </nav>
         <div class="topbar-meta">
           <span class="live-dot" aria-hidden="true"></span>
           <span>浏览器实验室</span>
@@ -137,6 +151,6 @@
       </footer>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="app.js?v=2" type="module"></script>
+    <script src="app.js?v=3" type="module"></script>
   </body>
 </html>

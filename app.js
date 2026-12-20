@@ -56,6 +56,8 @@ const els = {
   hintButton: document.querySelector("#hint-button"),
   hintCopy: document.querySelector("#hint-copy"),
   nextButton: document.querySelector("#next-button"),
+  wechatMenu: document.querySelector("#wechat-menu"),
+  wechatToggle: document.querySelector("#wechat-toggle"),
 };
 
 function saveProgress() {
@@ -382,6 +384,34 @@ els.runButton.addEventListener("click", runLevel);
 els.hintButton.addEventListener("click", showHint);
 els.startButton.addEventListener("click", focusWorkbench);
 els.nextButton.addEventListener("click", () => selectLevel(state.current + 1));
+els.wechatToggle.addEventListener("click", () => {
+  els.wechatMenu.classList.toggle("open");
+  updateWechatExpanded();
+});
+function updateWechatExpanded() {
+  const canHover = matchMedia("(hover: hover)").matches;
+  const isOpen = els.wechatMenu.classList.contains("open")
+    || (canHover && (els.wechatMenu.matches(":hover") || els.wechatMenu.contains(document.activeElement)));
+  els.wechatToggle.setAttribute("aria-expanded", String(isOpen));
+}
+els.wechatMenu.addEventListener("pointerenter", updateWechatExpanded);
+els.wechatMenu.addEventListener("pointerleave", updateWechatExpanded);
+els.wechatMenu.addEventListener("focusin", updateWechatExpanded);
+els.wechatMenu.addEventListener("focusout", () => setTimeout(updateWechatExpanded, 0));
+document.addEventListener("pointerdown", (event) => {
+  if (!els.wechatMenu.contains(event.target)) {
+    els.wechatMenu.classList.remove("open");
+    if (els.wechatMenu.contains(document.activeElement)) els.wechatToggle.blur();
+    setTimeout(updateWechatExpanded, 0);
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && els.wechatMenu.classList.contains("open")) {
+    els.wechatMenu.classList.remove("open");
+    els.wechatToggle.blur();
+    updateWechatExpanded();
+  }
+});
 els.resetButton.addEventListener("click", () => {
   if (!confirm("要清除已解锁的展品吗？")) return;
   state.completed.clear();
